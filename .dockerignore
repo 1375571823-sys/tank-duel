@@ -1,0 +1,7 @@
+node_modules
+bin
+test
+*.log
+.git
+.gitignore
+README.md
