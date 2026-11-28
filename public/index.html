@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070c16">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>坦克对决 · 点开链接就能打</title>
+<meta name="description" content="双人实时联机小游戏：把链接发给好友，进同一个房间开打。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1424'/%3E%3Crect x='14' y='26' width='24' height='18' rx='5' fill='%234fc3ff'/%3E%3Crect x='34' y='32' width='16' height='6' rx='3' fill='%23eaf4ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+
+<!-- ============ 对局 HUD ============ -->
+<div id="hud" class="hide">
+  <div class="hud-top">
+    <div class="side">
+      <div class="pname" id="name-me">你</div>
+      <div class="pips" id="pips-me"></div>
+    </div>
+    <div class="center">
+      <div class="score"><span id="score-me">0</span><i>:</i><span id="score-op">0</span></div>
+      <div class="meta"><span id="room-tag">----</span><span id="ping-tag">--</span></div>
+    </div>
+    <div class="side right">
+      <div class="pname" id="name-op">对手</div>
+      <div class="pips reverse" id="pips-op"></div>
+    </div>
+  </div>
+  <div id="cd" class="cd hide"></div>
+  <div id="dead-tip" class="dead-tip hide">被击毁 · 复活中</div>
+  <div id="skills-me" class="skills"></div>
+  <div id="map-tag" class="map-tag hide"></div>
+  <button id="btn-mute" class="mute" title="声音">🔊</button>
+</div>
+
+<!-- ============ 触控层 ============ -->
+<div id="touch" class="hide">
+  <div id="stick" class="stick hide"><div id="knob" class="knob"></div></div>
+  <button id="fire" class="fire"><span>发射</span></button>
+  <div id="hint" class="hint">左侧拖动转向 · 右下角开火</div>
+</div>
+
+<!-- ============ 界面 ============ -->
+<div id="app">
+
+  <section class="screen" id="screen-menu">
+    <div class="panel">
+      <div class="brand">
+        <div class="logo">坦克<em>对决</em></div>
+        <div class="sub">发个链接，好友点开就开打</div>
+      </div>
+
+      <label class="field">
+        <span>昵称</span>
+        <input id="name" maxlength="12" placeholder="起个名字" autocomplete="off" spellcheck="false">
+      </label>
+
+      <button class="btn primary big" id="btn-create">创建房间</button>
+
+      <div class="or"><i></i><span>或者加入好友的房间</span><i></i></div>
+
+      <div class="row">
+        <input id="code" class="code-input" maxlength="4" placeholder="房间号" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="go">
+        <button class="btn ghost" id="btn-join">加入</button>
+      </div>
+
+      <button class="btn link" id="btn-bot">先和电脑 AI 练练手 →</button>
+
+      <p class="tip">摇杆移动 · 炮口朝车头方向<br>炮弹可弹墙一次 · 8 张地图 · 赢一轮升一级</p>
+    </div>
+  </section>
+
+  <section class="screen hide" id="screen-wait">
+    <div class="panel">
+      <p class="label">房间号</p>
+      <div class="code-big" id="wait-code">----</div>
+      <p class="label small">把下面这条链接发给好友</p>
+      <div class="link-box"><span id="wait-link">…</span></div>
+      <button class="btn primary" id="btn-copy">复制邀请链接</button>
+      <div class="waiting"><span class="dot"></span><span id="wait-text">等待对手进入房间…</span></div>
+      <button class="btn ghost wide" id="btn-cancel">解散房间</button>
+    </div>
+  </section>
+
+  <section class="screen hide" id="screen-draft">
+    <div class="panel">
+      <p class="label small" id="draft-kicker">你赢下了这张地图</p>
+      <div class="draft-title" id="draft-title">选一个升级</div>
+      <div class="draft-opts" id="draft-opts"></div>
+      <p class="tip" id="draft-tip">选完立刻进入下一张地图</p>
+    </div>
+  </section>
+
+  <section class="screen hide" id="screen-over">
+    <div class="panel">
+      <div class="result" id="over-title">胜利</div>
+      <div class="result-score" id="over-score">0 : 0</div>
+      <p class="label small" id="over-sub">再来一局？</p>
+      <button class="btn primary big" id="btn-again">再来一局</button>
+      <button class="btn ghost wide" id="btn-back">返回大厅</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/core.js"></script>
+<script src="/game.js"></script>
+</body>
+</html>
