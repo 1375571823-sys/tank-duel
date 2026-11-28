@@ -1,0 +1,14 @@
+node_modules/
+bin/
+*.log
+.DS_Store
+
+# 只保留 README 里引用的截图
+shots/*.png
+!shots/menu-1.png
+!shots/wait-2.png
+!shots/bot-2.png
+!shots/draft-1.png
+!shots/draft-2.png
+!shots/over-1.png
+bin/.cf-tunnel-token
