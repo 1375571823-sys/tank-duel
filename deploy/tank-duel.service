@@ -1,0 +1,30 @@
+# 坦克对决 · systemd 服务单元
+# 1) 把项目放到 /opt/tank-duel（node server.js 能直接跑）
+# 2) sudo cp deploy/tank-duel.service /etc/systemd/system/
+# 3) sudo systemctl daemon-reload && sudo systemctl enable --now tank-duel
+# 4) sudo journalctl -u tank-duel -f    看日志
+#
+# 改端口就改 Environment=PORT=...，然后 systemctl restart tank-duel
+
+[Unit]
+Description=Tank Duel (2-player online tank game)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tank-duel
+ExecStart=/usr/bin/node server.js
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOST=127.0.0.1
+# 想改赛制就打开这两行：单图先到几分、一场共几张地图
+#Environment=ROUND_SCORE=3
+#Environment=MAPS_PER_SERIES=8
+Restart=always
+RestartSec=2
+# 关掉 core dump，日志交给 journald
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
