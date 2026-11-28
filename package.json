@@ -1,0 +1,22 @@
+{
+  "name": "tank-duel",
+  "version": "1.1.0",
+  "private": true,
+  "description": "双人联机坦克对决 · 把链接发给微信好友就能开黑（8 张地图 + 每轮升级，零依赖，Node 原生）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "tunnel": "node tunnel.js",
+    "test": "node test/core.js && node test/skills.js && node test/maps.js && node test/e2e.js",
+    "test:physics": "node test/core.js",
+    "test:skills": "node test/skills.js",
+    "test:maps": "node test/maps.js",
+    "test:e2e": "node test/e2e.js",
+    "test:draft": "node test/e2e-draft.js",
+    "rtt": "node test/rtt.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
