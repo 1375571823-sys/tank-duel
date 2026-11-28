@@ -1,0 +1,19 @@
+# 坦克对决 · Caddy 反向代理（自带 HTTPS + WebSocket 透传）
+# 1) 把 your-domain.com 换成你的域名，DNS 指到这台机器
+# 2) 放到 /etc/caddy/Caddyfile
+# 3) sudo systemctl reload caddy
+#
+# 游戏本体跑在 127.0.0.1:3000（node server.js），Caddy 负责 443 端口和证书。
+
+your-domain.com {
+	encode zstd gzip
+
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	# Caddy 默认就会转发 WebSocket 的 Upgrade 头，不需要额外配置
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+}
