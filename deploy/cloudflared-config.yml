@@ -1,0 +1,27 @@
+# 坦克对决 · Cloudflare 固定域名隧道（没有公网 IP 也能长期挂同一个域名）
+#
+# 和 tunnel.js 的临时 quick tunnel 不同，这条隧道绑定你自己的域名，重启地址不变。
+#
+# 一次性配置（在服务器上执行）：
+#   cloudflared tunnel login                        # 浏览器里选一个你的域名授权
+#   cloudflared tunnel create tank-duel             # 记下输出的 UUID
+#   cloudflared tunnel route dns tank-duel game.example.com
+#   sudo mkdir -p /etc/cloudflared
+#   sudo cp deploy/cloudflared-config.yml /etc/cloudflared/config.yml   # 改下面两处占位
+#   sudo cloudflared service install
+#   sudo systemctl enable --now cloudflared
+#
+# 之后 https://game.example.com 就固定指向本机的 node server.js，永久有效。
+
+tunnel: YOUR-TUNNEL-UUID
+credentials-file: /root/.cloudflared/YOUR-TUNNEL-UUID.json
+
+ingress:
+  - hostname: game.example.com
+    service: http://127.0.0.1:3000
+    originRequest:
+      # 长连接：别让边缘节点过早关闭 WebSocket
+      noTLSVerify: false
+      connectTimeout: 30s
+      tcpKeepAlive: 30s
+  - service: http_status:404
